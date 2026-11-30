@@ -26,7 +26,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.45 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
-.logo{position:absolute;top:10px;left:30px;font:700 50px/1.2 var(--disp);letter-spacing:-.08em;color:var(--blue);text-decoration:none;z-index:5;transition:transform .2s}
+.logo{position:absolute;top:10px;left:30px;font:700 50px/normal var(--disp);letter-spacing:-4px;color:var(--blue);text-decoration:none;z-index:5;transition:transform .2s}
 .logo:hover{transform:rotate(-4deg) scale(1.05)}
 .logo:focus-visible,.card:focus-visible,.next:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6px}
 .wrap{width:min(1176px,100% - 2*max(5vw,16px));margin-inline:auto}
@@ -36,24 +36,30 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 
 /* ---------- home ---------- */
-.hero{padding:95px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.big{margin:0;font:700 clamp(52px,10vw,150px)/1 var(--disp);letter-spacing:-.08em;white-space:nowrap}
-.big span{display:block}
-.vsd{position:relative;z-index:2;display:inline-block;margin:-.12em 0 -.18em;padding:.06em .4em .1em;
-  font:400 clamp(26px,5.3vw,80px)/1.2 var(--disp);letter-spacing:0;color:var(--blue);background:#fff;
-  border:3px solid var(--line);border-radius:80px;transform:rotate(-2.35deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.vsd:hover{transform:rotate(1.5deg) scale(1.03)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,322px));justify-content:space-between;gap:40px;margin-top:clamp(60px,9vw,150px)}
+/* hero: exact Figma frame positions (frame x-250, y-95), scaled to fit; bubble layered UNDER the text like in Figma */
+.hero{padding-top:95px}
+.stage-box{width:calc(1012px*var(--s,1));height:calc(var(--sh,400px)*var(--s,1));margin-inline:auto;position:relative}
+.stage{position:absolute;top:0;left:0;width:1012px;height:var(--sh,400px);transform:scale(var(--s,1));transform-origin:0 0}
+.big{position:absolute;margin:0;font:700 150px/normal var(--disp);letter-spacing:-12px;white-space:nowrap;color:#000}
+.name{left:32px;top:0}
+.port{left:252px;top:211px}
+.bub{position:absolute;left:77.49px;top:130.17px;width:857.24px;height:155.86px;display:flex;align-items:center;justify-content:center}
+.vsd{transform:rotate(-2.35deg);background:#fff;border:3px solid #000;border-radius:80px;padding:10px 32px;
+  font:400 80px/normal var(--disp);color:var(--blue);white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bub:hover .vsd{transform:rotate(0deg) scale(1.02)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,322px));justify-content:space-between;gap:40px;margin-top:max(48px,calc(112px*var(--s,1)))}
 .card{display:flex;flex-direction:column;gap:15px;text-decoration:none;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .thumb{height:200px;background:#d5d5d5;overflow:hidden;position:relative;display:flex}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .thumb.two img{width:50%}
 .card:hover .thumb img{transform:scale(1.06)}
-.card h3{margin:0;font:400 20px/1.35 var(--body);display:flex;align-items:center;gap:8px}
+.card h3{margin:0;font:400 20px/normal var(--body);display:flex;align-items:center;gap:8px}
 .card h3::after{content:"→";opacity:0;transform:translateX(-6px);transition:.25s}
 .card:hover h3::after{opacity:1;transform:none}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
-.tag{border:1px solid var(--line);border-radius:30px;padding:3px 16px;font:400 16px/1.4 var(--body);white-space:nowrap;transition:background .2s,color .2s}
+.meta{display:flex;flex-direction:column;gap:5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--line);border-radius:30px;padding:4px 16px;font:400 16px/normal var(--body);white-space:nowrap;transition:background .2s,color .2s}
 .card:hover .tag{background:#000;color:#fff}
 
 /* ---------- project ---------- */
@@ -110,7 +116,6 @@ b{font-weight:700}
   body{font-size:17px}
   .logo{font-size:38px;left:16px}
   .hero{padding-top:90px}
-  .big{white-space:normal}
   .side,.problem,.p,table,.grid2 p,.grid2 h4,ul,ol,.notes,.next{font-size:17px}
   .problem{margin-left:4px}
   .pill{margin:64px 0 28px;padding:6px 22px}
@@ -130,25 +135,24 @@ b{font-weight:700}
 <main class="view" id="v-home">
   <div class="wrap">
     <header class="hero">
-      <h1 class="big"><span>madisen yuen’s</span></h1>
-      <div class="vsd">value sensitive design</div>
-      <p class="big" aria-hidden="false"><span>portfolio</span></p>
+      <div class="stage-box"><div class="stage">
+        <div class="bub" aria-hidden="true"><div class="vsd">value sensitive design</div></div>
+        <h1 class="big name">madisen yuen’s <span class="sr">value sensitive design portfolio</span></h1>
+        <p class="big port" aria-hidden="true">portfolio</p>
+      </div></div>
     </header>
     <nav class="cards" aria-label="Projects">
       <a class="card" href="#computer-love">
         <div class="thumb two"><img src="img/cl.jpg" alt="Computer Love zine cover" style="object-position:0 0"><img src="img/cl.jpg" alt="" style="object-position:0 0"></div>
-        <h3>Computer Love</h3>
-        <div class="tags"><span class="tag">zine</span><span class="tag">design fiction</span></div>
+        <div class="meta"><h3>Computer Love</h3><div class="tags"><span class="tag">zine</span><span class="tag">design fiction</span></div></div>
       </a>
       <a class="card" href="#ischool-rx">
         <div class="thumb"><img src="img/rx.jpg" alt="Hand-drawn iSchool prescription label" style="object-position:50% 51%"></div>
-        <h3>iSchool Rx</h3>
-        <div class="tags"><span class="tag">value sketch</span><span class="tag">critical design</span></div>
+        <div class="meta"><h3>iSchool Rx</h3><div class="tags"><span class="tag">value sketch</span><span class="tag">critical design</span></div></div>
       </a>
       <a class="card" href="#return-2055">
         <div class="thumb"><img src="img/rt.jpg" alt="Sketch of the ReTurn 2055 smart container lid" style="object-position:0 100%"></div>
-        <h3>ReTurn: 2055</h3>
-        <div class="tags"><span class="tag">design fiction</span><span class="tag">sustainability</span></div>
+        <div class="meta"><h3>ReTurn: 2055</h3><div class="tags"><span class="tag">design fiction</span><span class="tag">sustainability</span></div></div>
       </a>
     </nav>
   </div>
@@ -440,12 +444,20 @@ b{font-weight:700}
     document.title = titles[id];
     window.scrollTo({top:0,behavior:'instant'});
   };
-  window.addEventListener('hashchange', show);
+  const fit = () => {
+    const box = document.querySelector('.stage-box'), name = document.querySelector('.port');
+    const w = box.parentElement.clientWidth;
+    document.documentElement.style.setProperty('--s', Math.min(1, w / 1012));
+    document.documentElement.style.setProperty('--sh', (name.offsetTop + name.offsetHeight) + 'px');
+  };
+  new ResizeObserver(fit).observe(document.querySelector('.wrap'));
+  document.fonts && document.fonts.ready.then(fit);
+  window.addEventListener('hashchange', () => { show(); fit(); });
   document.querySelector('.logo').addEventListener('click', e => {
     e.preventDefault();
     if (location.hash) location.hash = ''; else show();
   });
-  show();
+  show(); fit();
 }
 </script>
 </body>
